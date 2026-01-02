@@ -45,7 +45,6 @@
             color: var(--dark-brown);
         }
 
-        /* --- Navigation --- */
         nav {
             position: fixed;
             width: 100%;
@@ -91,16 +90,12 @@
             transition: var(--transition);
         }
 
-        .nav-links a:hover::after {
-            width: 100%;
-        }
+        .nav-links a:hover::after { width: 100%; }
 
-        /* --- Hero Banner Section --- */
         .hero {
             height: 100vh;
-            /* Changed to a high-end Indian Bridal Image */
             background: linear-gradient(rgba(0,0,0,0.5), rgba(44, 27, 18, 0.6)), 
-                        url('https://images.unsplash.com/photo-1610173827002-6b45398d5a77?q=80&w=2070&auto=format&fit=crop') center top/cover no-repeat fixed;
+                        url('https://images.unsplash.com/photo-1594771010740-5f2185c0f6db?auto=format&fit=crop&w=2070&q=80') center top/cover no-repeat fixed;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -111,7 +106,6 @@
             position: relative;
         }
 
-        /* Decorative border frame inside hero */
         .hero::before {
             content: '';
             position: absolute;
@@ -182,268 +176,64 @@
             color: var(--dark-brown);
         }
 
-        /* --- Section Styling --- */
-        section {
-            padding: 100px 10%;
-        }
+        section { padding: 100px 10%; }
 
-        .section-title {
-            text-align: center;
-            margin-bottom: 70px;
-        }
+        .section-title { text-align: center; margin-bottom: 70px; }
 
-        .section-title h2 {
-            font-size: 3rem;
-            margin-bottom: 15px;
-            position: relative;
-            display: inline-block;
-        }
+        .section-title h2 { font-size: 3rem; margin-bottom: 15px; position: relative; display: inline-block; }
+        .section-title h2::after { content: '❦'; display: block; font-size: 1.5rem; color: var(--gold); margin-top: 10px; }
+        .section-title span { color: var(--gold); text-transform: uppercase; letter-spacing: 4px; font-size: 0.9rem; font-weight: 600; display: block; margin-bottom: 10px; }
 
-        .section-title h2::after {
-            content: '❦';
-            display: block;
-            font-size: 1.5rem;
-            color: var(--gold);
-            margin-top: 10px;
-        }
+        .about-container { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
 
-        .section-title span {
-            color: var(--gold);
-            text-transform: uppercase;
-            letter-spacing: 4px;
-            font-size: 0.9rem;
-            font-weight: 600;
-            display: block;
-            margin-bottom: 10px;
-        }
+        .about-text h3 { font-size: 2rem; margin-bottom: 20px; }
+        .about-image img { width: 100%; height: 600px; object-fit: cover; border: 1px solid var(--gold); padding: 15px; background: white; box-shadow: 0 20px 40px rgba(0,0,0,0.08); }
 
-        /* --- About Section --- */
-        .about-container {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 80px;
-            align-items: center;
-        }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px; }
 
-        .about-text h3 {
-            font-size: 2rem;
-            margin-bottom: 20px;
-        }
+        .service-card { background: white; padding: 0; transition: var(--transition); border: 1px solid #eee; }
+        .service-card:hover { box-shadow: 0 15px 30px rgba(0,0,0,0.05); transform: translateY(-10px); }
+        .service-card img { width: 100%; height: 380px; object-fit: cover; }
+        .service-info { padding: 35px 25px; text-align: center; }
+        .service-info h3 { font-size: 1.6rem; margin-bottom: 15px; color: var(--dark-brown); }
 
-        .about-image img {
-            width: 100%;
-            height: 600px;
-            object-fit: cover;
-            border: 1px solid var(--gold);
-            padding: 15px;
-            background: white;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
-        }
-
-        /* --- Services --- */
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 40px;
-        }
-
-        .service-card {
-            background: white;
-            padding: 0;
-            transition: var(--transition);
-            border: 1px solid #eee;
-        }
-
-        .service-card:hover {
-            box-shadow: 0 15px 30px rgba(0,0,0,0.05);
-            transform: translateY(-10px);
-        }
-
-        .service-card img {
-            width: 100%;
-            height: 380px;
-            object-fit: cover;
-        }
-
-        .service-info {
-            padding: 35px 25px;
-            text-align: center;
-        }
-
-        .service-info h3 {
-            font-size: 1.6rem;
-            margin-bottom: 15px;
-            color: var(--dark-brown);
-        }
-
-        /* --- Portfolio --- */
-        .portfolio-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
-        }
-
-        .portfolio-item {
-            height: 500px;
-            overflow: hidden;
-            position: relative;
-        }
-
-        .portfolio-item img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.6s ease;
-        }
-
-        .portfolio-item:hover img {
-            transform: scale(1.1);
-        }
-
-        /* Overlay effect for portfolio */
-        .portfolio-item::after {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background: rgba(44, 27, 18, 0.2);
-            opacity: 0;
-            transition: 0.3s;
-        }
+        .portfolio-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .portfolio-item { height: 500px; overflow: hidden; position: relative; }
+        .portfolio-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+        .portfolio-item:hover img { transform: scale(1.1); }
+        .portfolio-item::after { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(44, 27, 18, 0.2); opacity: 0; transition: 0.3s; }
         .portfolio-item:hover::after { opacity: 1; }
 
-        /* --- Instagram --- */
-        .insta-section {
-            background-color: var(--champagne);
-            text-align: center;
-            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d4af37' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-        }
+        .insta-section { background-color: var(--champagne); text-align: center; background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d4af37' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); }
 
-        .insta-grid {
-            display: flex;
-            justify-content: center;
-            gap: 30px;
-            flex-wrap: wrap;
-            margin-top: 40px;
-        }
-
-        .insta-card {
-            width: 260px;
-            background: white;
-            padding: 20px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
-            transition: var(--transition);
-            border: 1px solid rgba(212, 175, 55, 0.2);
-        }
-
-        .insta-card:hover {
-            transform: translateY(-5px);
-            border-color: var(--gold);
-        }
-
-        .insta-link {
-            text-decoration: none;
-            color: var(--dark-brown);
-            font-weight: 500;
-            display: block;
-            margin-top: 15px;
-            font-size: 0.9rem;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-        }
-        
+        .insta-grid { display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; margin-top: 40px; }
+        .insta-card { width: 260px; background: white; padding: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); transition: var(--transition); border: 1px solid rgba(212, 175, 55, 0.2); }
+        .insta-card:hover { transform: translateY(-5px); border-color: var(--gold); }
+        .insta-link { text-decoration: none; color: var(--dark-brown); font-weight: 500; display: block; margin-top: 15px; font-size: 0.9rem; letter-spacing: 1px; text-transform: uppercase; }
         .insta-link:hover { color: var(--gold); }
 
-        /* --- Why Choose Us --- */
-        .features {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 30px;
-            text-align: center;
-        }
+        .features { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; text-align: center; }
+        .feature-item { padding: 30px; border: 1px solid rgba(212, 175, 55, 0.3); transition: var(--transition); }
+        .feature-item:hover { background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.08); border-color: transparent; }
+        .feature-item i { font-size: 2.5rem; color: var(--gold); margin-bottom: 25px; }
 
-        .feature-item {
-            padding: 30px;
-            border: 1px solid rgba(212, 175, 55, 0.3);
-            transition: var(--transition);
-        }
-        
-        .feature-item:hover {
-            background: white;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
-            border-color: transparent;
-        }
+        .testimonial-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; }
+        .testimonial-card { background: white; padding: 50px 40px; font-style: italic; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.03); border-bottom: 3px solid var(--gold); }
 
-        .feature-item i {
-            font-size: 2.5rem;
-            color: var(--gold);
-            margin-bottom: 25px;
-        }
-
-        /* --- Testimonials --- */
-        .testimonial-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 40px;
-        }
-
-        .testimonial-card {
-            background: white;
-            padding: 50px 40px;
-            font-style: italic;
-            text-align: center;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
-            border-bottom: 3px solid var(--gold);
-        }
-
-        /* --- Contact --- */
-        .footer-cta {
-            background: linear-gradient(rgba(44, 27, 18, 0.9), rgba(44, 27, 18, 0.9)),
-                        url('https://images.unsplash.com/photo-1596472421876-02e07127993a?q=80&w=2070&auto=format&fit=crop');
-            background-size: cover;
-            background-attachment: fixed;
-            color: white;
-            text-align: center;
-            padding: 120px 20px;
-        }
-
+        .footer-cta { background: linear-gradient(rgba(44, 27, 18, 0.9), rgba(44, 27, 18, 0.9)), url('https://images.unsplash.com/photo-1596472421876-02e07127993a?auto=format&fit=crop&w=2070&q=80'); background-size: cover; background-attachment: fixed; color: white; text-align: center; padding: 120px 20px; }
         .footer-cta h2 { color: white; margin-bottom: 30px; }
 
-        footer {
-            background: #1a110b;
-            color: #a39382;
-            padding: 80px 10%;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 50px;
-            border-top: 5px solid var(--gold);
-        }
-
+        footer { background: #1a110b; color: #a39382; padding: 80px 10%; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 50px; border-top: 5px solid var(--gold); }
         .footer-brand h2 { color: white; margin-bottom: 20px; font-size: 2rem; }
         .footer-links h3 { color: white; margin-bottom: 25px; font-size: 1.2rem; }
         .footer-links a { color: #a39382; text-decoration: none; display: block; margin-bottom: 12px; transition: 0.3s; font-size: 0.95rem; }
         .footer-links a:hover { color: var(--gold); padding-left: 5px; }
 
-        .social-icons a {
-            color: white;
-            font-size: 1.2rem;
-            margin-right: 20px;
-            width: 40px;
-            height: 40px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            border: 1px solid rgba(255,255,255,0.2);
-            border-radius: 50%;
-            transition: var(--transition);
-        }
-
+        .social-icons a { color: white; font-size: 1.2rem; margin-right: 20px; width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,0.2); border-radius: 50%; transition: var(--transition); }
         .social-icons a:hover { background: var(--gold); border-color: var(--gold); transform: rotate(360deg); }
 
-        /* Mobile Responsive */
         @media (max-width: 968px) {
-            .about-container, .portfolio-grid, .features {
-                grid-template-columns: 1fr;
-            }
+            .about-container, .portfolio-grid, .features { grid-template-columns: 1fr; }
             .hero h1 { font-size: 2.8rem; }
             .hero::before { display: none; }
             .nav-links { display: none; }
@@ -464,7 +254,6 @@
         </div>
     </nav>
 
-    <!-- Luxury Hero Banner -->
     <header class="hero">
         <p data-aos="fade-down" data-aos-duration="1200">Katihar's Finest Bridal Destination</p>
         <h1 data-aos="zoom-in" data-aos-duration="1500">Unveiling The Royal Bride In You</h1>
@@ -478,8 +267,7 @@
     <section id="about">
         <div class="about-container">
             <div class="about-image" data-aos="fade-right">
-                <!-- Swapped for a bridal prep image -->
-                <img src="https://images.unsplash.com/photo-1595959183082-7bce70752531?q=80&w=1974&auto=format&fit=crop" alt="Indian Bride">
+                <img src="https://images.unsplash.com/photo-1614038013285-ec58a145e7a0?auto=format&fit=crop&w=1974&q=80" alt="Indian Bride">
             </div>
             <div class="about-text" data-aos="fade-left">
                 <div class="section-title" style="text-align: left;">
@@ -501,172 +289,17 @@
         </div>
         <div class="services-grid">
             <div class="service-card" data-aos="fade-up" data-aos-delay="100">
-                <img src="https://images.unsplash.com/photo-1629458992634-118df289467d?q=80&w=1974&auto=format&fit=crop" alt="Bridal Makeup">
+                <img src="https://images.unsplash.com/photo-1616165609337-640a233b0002?auto=format&fit=crop&w=1974&q=80" alt="Bridal Makeup">
                 <div class="service-info">
                     <h3>Royal Bridal Makeup</h3>
                     <p>HD & Airbrush artistry that withstands tears and time, ensuring you glow from the Mandap to the Reception.</p>
                 </div>
             </div>
             <div class="service-card" data-aos="fade-up" data-aos-delay="200">
-                <img src="https://images.unsplash.com/photo-1582234033060-6395dc52199b?q=80&w=1974&auto=format&fit=crop" alt="Jewelry and details">
+                <img src="https://images.unsplash.com/photo-1620457042221-1b37b7c0fc0f?auto=format&fit=crop&w=1974&q=80" alt="Pre-Bridal Glow">
                 <div class="service-info">
                     <h3>Pre-Bridal Glow</h3>
                     <p>Luxury facials and skin treatments designed to prep your canvas for the big day.</p>
                 </div>
             </div>
-            <div class="service-card" data-aos="fade-up" data-aos-delay="300">
-                <img src="https://images.unsplash.com/photo-1562985834-318a4a581454?q=80&w=1964&auto=format&fit=crop" alt="Hair Styling">
-                <div class="service-info">
-                    <h3>Couture Hairstyling</h3>
-                    <p>Intricate braids, floral buns, and volume styling to complement your heavy bridal dupatta.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Portfolio Section (Updated: No Boys, Luxury Indian Vibe) -->
-    <section id="portfolio">
-        <div class="section-title" data-aos="fade-up">
-            <span>The Gallery</span>
-            <h2>The Prity’ Look</h2>
-        </div>
-        <div class="portfolio-grid">
-            <!-- Image 1: Stunning Eyes/Jewelry -->
-            <div class="portfolio-item" data-aos="zoom-in"><img src="https://images.unsplash.com/photo-1616165609337-640a233b0002?q=80&w=1974&auto=format&fit=crop" alt="Bridal Eyes"></div>
-            
-            <!-- Image 2: Full Bridal Look Red -->
-            <div class="portfolio-item" data-aos="zoom-in" data-aos-delay="100"><img src="https://images.unsplash.com/photo-1545959734-d035414d7a46?q=80&w=1936&auto=format&fit=crop" alt="Red Lehenga Bride"></div>
-            
-            <!-- Image 3: Mehendi/Hands -->
-            <div class="portfolio-item" data-aos="zoom-in" data-aos-delay="200"><img src="https://images.unsplash.com/photo-1632296767215-207d4b4a6225?q=80&w=2070&auto=format&fit=crop" alt="Mehendi Hands"></div>
-            
-            <!-- Image 4: Jewelry Detail -->
-            <div class="portfolio-item" data-aos="zoom-in"><img src="https://images.unsplash.com/photo-1629206752329-3738525b42db?q=80&w=1974&auto=format&fit=crop" alt="Indian Jewelry"></div>
-            
-            <!-- Image 5: Haldi/Yellow Vibe -->
-            <div class="portfolio-item" data-aos="zoom-in" data-aos-delay="100"><img src="https://images.unsplash.com/photo-1620052480671-840890a99003?q=80&w=2070&auto=format&fit=crop" alt="Haldi Look"></div>
-            
-            <!-- Image 6: Reception/Modern Gown Look -->
-            <div class="portfolio-item" data-aos="zoom-in" data-aos-delay="200"><img src="https://images.unsplash.com/photo-1583085160-580d4638a165?q=80&w=1974&auto=format&fit=crop" alt="Reception Makeover"></div>
-        </div>
-    </section>
-
-    <!-- Instagram Section (Text Updated) -->
-    <section class="insta-section">
-        <div class="section-title">
-            <span>Social Diary</span>
-            <h2>Real Brides, Real Moments</h2>
-        </div>
-        <div class="insta-grid">
-            <div class="insta-card" data-aos="flip-left">
-                <i class="fab fa-instagram fa-2x" style="color:var(--gold)"></i>
-                <a href="https://www.instagram.com/p/DOpuBwOkgAv/" class="insta-link" target="_blank">Royal Elegance</a>
-            </div>
-            <div class="insta-card" data-aos="flip-left" data-aos-delay="100">
-                <i class="fab fa-instagram fa-2x" style="color:var(--gold)"></i>
-                <a href="https://www.instagram.com/p/DMrxnxtukOi/" class="insta-link" target="_blank">Bridal Radiance</a>
-            </div>
-            <div class="insta-card" data-aos="flip-left" data-aos-delay="200">
-                <i class="fab fa-instagram fa-2x" style="color:var(--gold)"></i>
-                <a href="https://www.instagram.com/p/DSmots2kpzJ/" class="insta-link" target="_blank">Signature Glow</a>
-            </div>
-            <div class="insta-card" data-aos="flip-left" data-aos-delay="300">
-                <i class="fab fa-instagram fa-2x" style="color:var(--gold)"></i>
-                <a href="https://www.instagram.com/p/DPB536dkpyI/" class="insta-link" target="_blank">Golden Hour</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Why Choose Us -->
-    <section>
-        <div class="features">
-            <div class="feature-item" data-aos="fade-up">
-                <i class="fas fa-gem"></i>
-                <h3>Premium Brands</h3>
-                <p>MAC, Huda Beauty, Bobby Brown & more.</p>
-            </div>
-            <div class="feature-item" data-aos="fade-up" data-aos-delay="100">
-                <i class="fas fa-crown"></i>
-                <h3>Bespoke Styling</h3>
-                <p>Looks customized to your face shape & attire.</p>
-            </div>
-            <div class="feature-item" data-aos="fade-up" data-aos-delay="200">
-                <i class="fas fa-star"></i>
-                <h3>Hygiene Standard</h3>
-                <p>Sanitized brushes and a spotless luxury studio.</p>
-            </div>
-            <div class="feature-item" data-aos="fade-up" data-aos-delay="300">
-                <i class="fas fa-heart"></i>
-                <h3>Katihar's Trusted</h3>
-                <p>Hundreds of happy brides across Bihar.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Testimonials -->
-    <section id="testimonials" style="background-color: var(--ivory);">
-        <div class="section-title">
-            <span>Love Notes</span>
-            <h2>Happy Brides</h2>
-        </div>
-        <div class="testimonial-grid">
-            <div class="testimonial-card" data-aos="fade-right">
-                <p>"Prity di is a magician! She gave me the traditional Bengali look I wanted but made it look so modern and fresh. The makeup stayed perfect all night."</p>
-                <h4 style="margin-top:20px;">— Ananya Sharma</h4>
-            </div>
-            <div class="testimonial-card" data-aos="fade-up">
-                <p>"I was very nervous about heavy makeup, but the airbrush finish was so lightweight. I looked like myself, just the best version. Highly recommended!"</p>
-                <h4 style="margin-top:20px;">— Priya Singh</h4>
-            </div>
-            <div class="testimonial-card" data-aos="fade-left">
-                <p>"The best parlour in Katihar without a doubt. The pre-bridal skincare package gave me such a natural glow before the wedding."</p>
-                <h4 style="margin-top:20px;">— Sneha Das</h4>
-            </div>
-        </div>
-    </section>
-
-    <!-- Final CTA -->
-    <div class="footer-cta">
-        <h2 data-aos="zoom-in">Ready to be a Prity Bride?</h2>
-        <div class="cta-group" style="justify-content: center;">
-            <a href="https://wa.me/6207344063" class="btn btn-primary">Chat on WhatsApp</a>
-            <a href="tel:+916207344063" class="btn btn-secondary">Call Now</a>
-        </div>
-    </div>
-
-    <!-- Contact / Footer -->
-    <footer id="contact">
-        <div class="footer-brand">
-            <h2 class="brand-name">Prity’ Beauty Parlour</h2>
-            <p>Crafting timeless bridal memories in the heart of Katihar.</p>
-            <br>
-            <div class="social-icons">
-                <a href="https://www.instagram.com/pritys_makeover_salon/" target="_blank"><i class="fab fa-instagram"></i></a>
-                <a href="https://www.facebook.com/smily.prity.90/" target="_blank"><i class="fab fa-facebook-f"></i></a>
-                <a href="https://wa.me/6207344063" target="_blank"><i class="fab fa-whatsapp"></i></a>
-            </div>
-        </div>
-        <div class="footer-links">
-            <h3>Contact Us</h3>
-            <p><i class="fas fa-phone"></i> +91 6207344063</p>
-            <p><i class="fas fa-map-marker-alt"></i> Katihar, Bihar, India</p>
-            <a href="https://www.google.com/maps/place/Prity'+Makeup+Artist+(Beauty+Parlour)/@25.5441933,87.5800279" target="_blank">Get Directions</a>
-        </div>
-        <div class="footer-links">
-            <h3>Quick Links</h3>
-            <a href="#about">The Studio</a>
-            <a href="#services">Services</a>
-            <a href="https://www.facebook.com/profile.php?id=100082915955700" target="_blank">Facebook Page</a>
-        </div>
-    </footer>
-
-    <!-- AOS Script -->
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script>
-        AOS.init({
-            duration: 1000,
-            once: true
-        });
-    </script>
-</body>
-</html>
+            <div class="service-card" data-aos
